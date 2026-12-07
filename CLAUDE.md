@@ -1,0 +1,51 @@
+# Handcentrum PUTTE – website
+
+Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 2580 Putte). Geen backend. Wordt gehost op GitHub Pages.
+
+## Stack
+- Pure HTML (`index.html`, one-pager) + TailwindCSS v4 via de CLI (geen framework, geen JS-bundler).
+- `src/input.css` = Tailwind-input + thema (kleuren, fonts). `assets/css/styles.css` = gegenereerde output (gecommit, zodat de site ook zonder build werkt).
+- Taal van alle content: **Nederlands (Vlaams, "u"-vorm)**.
+
+## Commando's
+- `npm install` – eenmalig
+- `npm run dev` – Tailwind watch tijdens het bewerken
+- `npm run build` – geminificeerde CSS genereren (altijd doen vóór commit)
+- `npm run serve` – lokaal bekijken op http://localhost:3000
+
+## Structuur
+- `index.html` – alle content/secties (hero, visie, team, werkwijze, praktisch/contact)
+- `assets/img/team/` – portretten (WebP, 4:5), bestandsnaam = `voornaam-achternaam.webp`
+- `assets/img/operatie/` – foto's uit de operatiekamer
+- `assets/img/praktijk/` – foto's van consultatie, handtherapie en bandagist
+- `assets/img/logo-handcentrum-putte.png` – logo (bron slechts 141x99px; vervangen door SVG/grotere versie zodra beschikbaar)
+- `images/` – **originelen**, gitignored (te zwaar). Omzetten met `scripts/optimize-images.sh`
+- `.github/workflows/pages.yml` – bouwt CSS en deployt naar GitHub Pages bij push op `main` (Settings → Pages → Source: "GitHub Actions")
+
+## Conventies
+- Mobile-first, semantische HTML, `alt`-teksten in het Nederlands, `loading="lazy"` op alle afbeeldingen buiten de hero, `width`/`height` instellen tegen layout shift.
+- Merkkleur = teal uit het logo op de doktersjassen (`brand-*` in het thema). Achtergrond `sand`, tekst `ink`.
+- Geen externe fonts/trackers (privacy/GDPR, snelheid): systeemfonts.
+- Foto's: max ~2000px lang, WebP kwaliteit ~82.
+- Geen patiëntgegevens of formulieren; afspraken lopen via de bestaande online agenda of telefoon.
+
+## Team (juiste functies, bron: huidige site handcentrumputte.be)
+- **Dr. Katrien Cootjans** en **Dr. Nele Verhoeven** – handchirurgen (hoofdrol op de site)
+- **Dr. Lukas Vanbecelaere** – orthopedist, knie en voet
+- **Dr. Bram De Wel, PhD** – neuromusculair neuroloog, EMG (dinsdagnamiddag, vanaf 2027)
+- **Kathleen Meeuws, Elien Keirse, Margot Verfaillie, Lauren Brammer** – handtherapeuten (kinesisten, pols- en handrevalidatie; "Handtherapeut" staat zo op hun naamplaatje)
+- **Karolien Voets** – bandagiste, Ortho Care
+- **Sven** – verpleger, kleine ingrepen
+
+## Praktische gegevens
+- Tel. 015 34 38 61 · info@handcentrumputte.be · Ortho Care 0472 07 56 39
+- Telefonisch bereikbaar ma–vr 09:00–17:00, niet op woensdagnamiddag; enkel op afspraak
+- Online afspraak: https://mijn.gzazna.be/agenda/paginas/afspraakmaken.aspx
+- Parking achteraan via de Leuvensebaan, ingang vooraan via de Mechelbaan
+- Betaling: Bancontact, Payconiq, cash
+
+## Open punten (TODO)
+- Groepsfoto: plaatsen waar `<!-- TODO -->` staat in `index.html`
+- Exacte praktijkuren (staan op de oude site enkel als afbeelding)
+- Schrijfwijze "Meeuws"/"Meeûs" en "Kathleen"/"Katleen" bevestigen
+- Eigen domein (CNAME) en privacy/disclaimer-pagina indien gewenst

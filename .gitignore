@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# Originele (zware) foto's blijven lokaal; de site gebruikt de geoptimaliseerde versies in assets/img
+images/
