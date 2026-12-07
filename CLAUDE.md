@@ -36,7 +36,7 @@ Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 258
 - **Dr. Bram De Wel, PhD** – neuromusculair neuroloog, EMG (dinsdagnamiddag, vanaf 2027)
 - **Kathleen Meeuws, Elien Keirse, Margot Verfaillie, Lauren Brammer** – handtherapeuten (kinesisten, pols- en handrevalidatie; "Handtherapeut" staat zo op hun naamplaatje)
 - **Karolien Voets** – bandagiste, Ortho Care
-- **Sven** – verpleger, kleine ingrepen
+- **Sven Warpy** – verpleger, kleine ingrepen
 
 ## Praktische gegevens
 - Tel. 015 34 38 61 · info@handcentrumputte.be · Ortho Care 0472 07 56 39
@@ -46,7 +46,6 @@ Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 258
 - Betaling: Bancontact, Payconiq, cash
 
 ## Open punten (TODO)
-- Groepsfoto: plaatsen waar `<!-- TODO -->` staat in `index.html`
 - Exacte praktijkuren (staan op de oude site enkel als afbeelding)
 - Schrijfwijze "Meeuws"/"Meeûs" en "Kathleen"/"Katleen" bevestigen
 - Eigen domein (CNAME) en privacy/disclaimer-pagina indien gewenst
