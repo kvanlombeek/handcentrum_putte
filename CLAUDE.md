@@ -20,7 +20,7 @@ Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 258
 - `assets/img/praktijk/` – foto's van consultatie, handtherapie en bandagist
 - `assets/img/logo-handcentrum-putte.png` – logo (bron slechts 141x99px; vervangen door SVG/grotere versie zodra beschikbaar)
 - `images/` – **originelen**, gitignored (te zwaar). Omzetten met `scripts/optimize-images.sh`
-- `.github/workflows/pages.yml` – bouwt CSS en deployt naar GitHub Pages bij push op `main` (Settings → Pages → Source: "GitHub Actions")
+- Deploy: GitHub Pages "Deploy from a branch" (`main`, `/ (root)`). Er is geen CI: `assets/css/styles.css` wordt **lokaal gebouwd en gecommit**, dus altijd `npm run build` vóór `git push`. `.nojekyll` schakelt Jekyll uit.
 
 ## Conventies
 - Mobile-first, semantische HTML, `alt`-teksten in het Nederlands, `loading="lazy"` op alle afbeeldingen buiten de hero, `width`/`height` instellen tegen layout shift.
