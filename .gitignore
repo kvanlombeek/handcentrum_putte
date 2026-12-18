@@ -6,3 +6,10 @@ images/
 # Tijdelijke/werkbestanden
 *temp*
 *temp*.*
+
+# Hallmark
+.hallmark/
+
+# Wachtzaalvideo: oude referentie en gegenereerde video niet in git
+wachtzaal/referentie/
+wachtzaal/video/

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Wachtzaalpresentatie – Handcentrum PUTTE</title>
+<!--
+  Wachtzaalpresentatie voor de TV (1920×1080).
+  - Gewoon openen in de browser: speelt automatisch af (pijltjes = vorige/volgende, spatie = pauze).
+  - ?slide=5 toont enkel slide 5, zonder bediening (zo worden de beelden voor de video gemaakt).
+  - data-duur op elke slide = aantal seconden in de video.
+-->
+<style>
+  :root {
+    --brand-50: #eef7f7; --brand-100: #d5eaeb; --brand-200: #aed5d7;
+    --brand-500: #2b8a90; --brand-600: #1f7076; --brand-700: #1a5b60; --brand-900: #0f3a3d;
+    --sand: #f7f4ee; --ink: #1d2b2c;
+    --display: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* Typografische schaal: overal dezelfde maten gebruiken */
+    --t-boven: 22px; --t-titel: 64px; --t-kop: 40px; --t-sub: 32px; --t-tekst: 30px; --t-klein: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* Podium: altijd 1920×1080, geschaald naar het venster */
+  #podium { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+  .slide { position: absolute; inset: 0; background: var(--sand); overflow: hidden; opacity: 0; transition: opacity 1s ease; }
+  .slide.actief { opacity: 1; z-index: 1; }
+  body.render .slide { transition: none; }
+
+  img { display: block; }
+  .foto { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Typografie (groot: leesbaar van op enkele meters) */
+  .bovenschrift { font-size: var(--t-boven); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brand-600); }
+  h1, h2 { font-family: var(--display); font-weight: 500; line-height: 1.08; letter-spacing: -.01em; color: var(--brand-900); }
+  h1 { font-size: 96px; }
+  h2 { font-size: var(--t-titel); }
+  .functie { font-size: var(--t-sub); margin-top: 6px; color: var(--brand-600); }
+  .tekst { font-size: var(--t-tekst); line-height: 1.5; color: color-mix(in srgb, var(--ink) 82%, transparent); }
+  .chip { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 999px; background: var(--brand-100); color: var(--brand-900); font-size: var(--t-klein); font-weight: 500; }
+
+  /* Voetbalk met logo en telefoonnummer */
+  .voet { position: absolute; left: 0; right: 0; bottom: 0; height: 112px; display: flex; align-items: center; justify-content: space-between; padding: 0 80px; background: var(--brand-900); color: #fff; z-index: 2; }
+  .woordmerk { display: flex; align-items: center; gap: 22px; font-family: var(--display); font-size: 30px; font-weight: 500; }
+  .woordmerk img { height: 54px; width: auto; background: #fff; border-radius: 12px; padding: 6px 10px; }
+  .woordmerk span span { color: var(--brand-200); }
+  .voet .tel { font-size: 28px; letter-spacing: .02em; }
+
+  /* Teamlid: foto aan één kant, tekst aan de andere */
+  .persoon { display: grid; grid-template-columns: 800px 1fr; grid-template-rows: 100%; height: calc(100% - 112px); }
+  .persoon.omgekeerd { grid-template-columns: 1fr 800px; }
+  .persoon.omgekeerd .beeld { order: 2; }
+  .persoon .beeld { position: relative; overflow: hidden; }
+  .persoon .beeld .foto { position: absolute; inset: 0; }
+  .persoon .info { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 0 110px; }
+  .persoon .naam-rij { display: flex; align-items: center; gap: 44px; }
+  .rond { width: 210px; height: 210px; flex: none; border-radius: 50%; overflow: hidden; border: 8px solid #fff; box-shadow: 0 10px 30px rgb(15 58 61 / .18); }
+  .rond img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .persoon h2 { white-space: nowrap; }
+  .persoon .tekst { max-width: 820px; }
+  /* Partnerlogo discreet onderaan de tekstkolom */
+  .partner { position: absolute; left: 110px; bottom: 56px; display: flex; align-items: center; gap: 18px; font-size: 22px; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+  .partner img { height: 40px; width: auto; opacity: .85; }
+
+  /* 1 – Welkom */
+  .welkom { display: grid; grid-template-columns: 880px 1fr; height: 100%; }
+  .welkom .links { display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 0 100px; }
+  .welkom .logo { width: 240px; height: auto; }
+  .welkom h1 { font-size: 96px; }
+  .welkom h1 small { display: block; font-size: 48px; color: var(--brand-600); font-weight: 400; margin-bottom: 12px; }
+  .welkom .tekst { font-size: var(--t-sub); }
+
+  /* 2 – Team */
+  .team { display: grid; grid-template-columns: 1fr 1140px; gap: 90px; align-items: center; height: calc(100% - 112px); padding: 0 90px 0 110px; }
+  .team .links { display: flex; flex-direction: column; gap: 40px; }
+  .team figure { border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px rgb(15 58 61 / .22); }
+
+  /* 3 – Behandelingen */
+  .inhoud { height: calc(100% - 112px); padding: 0 110px 20px; display: flex; flex-direction: column; justify-content: center; gap: 56px; }
+  .kolommen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+  .kaart { background: #fff; border-radius: 24px; padding: 40px 44px; box-shadow: 0 12px 40px rgb(15 58 61 / .08); border-top: 8px solid var(--brand-500); }
+  .kaart h3 { font-family: var(--display); font-size: var(--t-kop); font-weight: 500; color: var(--brand-900); margin-bottom: 22px; }
+  .kaart ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .kaart li { font-size: var(--t-tekst); line-height: 1.3; padding-left: 32px; position: relative; }
+  .kaart li::before { content: ""; position: absolute; left: 0; top: .42em; width: 12px; height: 12px; border-radius: 50%; background: var(--brand-500); }
+
+  /* Traject */
+  .stappen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+  .stap { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 12px 40px rgb(15 58 61 / .08); }
+  .stap .foto { height: 300px; }
+  .stap div { padding: 32px 40px 40px; }
+  .stap .nr { font-size: var(--t-boven); font-weight: 600; color: var(--brand-600); letter-spacing: .12em; }
+  .stap h3 { font-family: var(--display); font-size: var(--t-kop); font-weight: 500; color: var(--brand-900); margin: 6px 0 12px; }
+  .stap p { font-size: var(--t-tekst); line-height: 1.5; color: color-mix(in srgb, var(--ink) 80%, transparent); }
+
+  /* Operatiekamer: foto over de hele slide */
+  .vol { position: absolute; inset: 0; }
+  .vol::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(15 58 61 / .92) 0%, rgb(15 58 61 / .7) 42%, rgb(15 58 61 / 0) 75%); }
+  .over-foto { position: absolute; left: 110px; top: 0; bottom: 112px; width: 980px; display: flex; flex-direction: column; justify-content: center; gap: 36px; z-index: 1; color: #fff; }
+  .over-foto h2 { color: #fff; }
+  .over-foto .bovenschrift { color: var(--brand-200); }
+  .over-foto .tekst { color: rgb(255 255 255 / .9); }
+
+  /* Goed om te weten */
+  .weetjes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+  .weetje { background: #fff; border-radius: 24px; padding: 48px 44px; box-shadow: 0 12px 40px rgb(15 58 61 / .08); display: flex; flex-direction: column; gap: 22px; }
+  .weetje svg { width: 64px; height: 64px; color: var(--brand-600); }
+  .weetje h3 { font-family: var(--display); font-size: var(--t-kop); font-weight: 500; color: var(--brand-900); }
+  .weetje p { font-size: var(--t-tekst); line-height: 1.5; color: color-mix(in srgb, var(--ink) 80%, transparent); }
+
+  /* Afspraak */
+  .afspraak { display: grid; grid-template-columns: 1fr 640px; gap: 100px; align-items: center; height: 100%; padding: 0 110px; background: var(--brand-900); color: #fff; }
+  .afspraak h2 { color: #fff; }
+  .afspraak .bovenschrift { color: var(--brand-200); }
+  .afspraak .links { display: flex; flex-direction: column; gap: 40px; }
+  .afspraak .nummer { font-family: var(--display); font-size: 110px; font-weight: 400; letter-spacing: .01em; color: #fff; line-height: 1; }
+  .afspraak .tekst { color: rgb(255 255 255 / .88); }
+  .afspraak dl { display: grid; grid-template-columns: auto 1fr; gap: 12px 40px; font-size: var(--t-tekst); color: rgb(255 255 255 / .88); }
+  .afspraak dt { color: var(--brand-200); }
+  .qr { background: #fff; border-radius: 24px; padding: 40px; text-align: center; color: var(--brand-900); }
+  .qr img { width: 100%; height: auto; }
+  .qr p { font-size: var(--t-tekst); font-weight: 500; margin-top: 20px; line-height: 1.3; }
+  .qr p small { display: block; font-size: var(--t-klein); font-weight: 400; color: var(--brand-700); }
+
+  /* Bediening in voorbeeldmodus */
+  #bediening { position: fixed; right: 16px; bottom: 12px; z-index: 10; font: 13px var(--sans); color: #aaa; }
+  body.render #bediening { display: none; }
+</style>
+</head>
+<body>
+<div id="podium">
+
+  <!-- 1. WELKOM -->
+  <section class="slide" data-duur="10">
+    <div class="welkom">
+      <div class="links">
+        <img class="logo" src="../assets/img/logo-handen.png" alt="" width="281" height="176">
+        <h1><small>Welkom bij</small>Handcentrum PUTTE</h1>
+        <p class="tekst">Gespecialiseerde zorg voor hand, pols en elleboog.</p>
+      </div>
+      <img class="foto" src="../assets/img/operatie/operatie-106.webp" alt="Handchirurgen aan het werk in de operatiekamer">
+    </div>
+  </section>
+
+  <!-- 2. HET TEAM -->
+  <section class="slide" data-duur="11">
+    <div class="team">
+      <div class="links">
+        <p class="bovenschrift">Ons team</p>
+        <h2>Multidisciplinaire zorg voor het bovenste lidmaat, waar de patiënt centraal staat.</h2>
+      </div>
+      <figure><img class="foto" src="../assets/img/team/groepsfoto.webp" alt="Groepsfoto van het team van Handcentrum PUTTE" width="1626" height="967"></figure>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 3. WAARVOOR BIJ ONS -->
+  <section class="slide" data-duur="14">
+    <div class="inhoud">
+      <div>
+        <p class="bovenschrift">Behandelingen</p>
+        <h2>Waarvoor kunt u bij ons terecht?</h2>
+      </div>
+      <div class="kolommen">
+        <div class="kaart"><h3>Hand</h3><ul>
+          <li>Carpaletunnelsyndroom</li>
+          <li>Springvinger</li>
+          <li>Duimbasis- en vingerartrose</li>
+          <li>Ziekte van Dupuytren</li>
+          <li>Cysten in hand en vingers</li>
+          <li>Pees- en zenuwletsels</li>
+        </ul></div>
+        <div class="kaart"><h3>Pols</h3><ul>
+          <li>Polsbreuk</li>
+          <li>Breuk van het scafoïd</li>
+          <li>Tendinitis van De Quervain</li>
+          <li>Polsartrose</li>
+          <li>TFCC-letsel</li>
+          <li>Ulnair impactiesyndroom</li>
+        </ul></div>
+        <div class="kaart"><h3>Elleboog</h3><ul>
+          <li>Tennis- en golferselleboog</li>
+          <li>Cubitaletunnelsyndroom</li>
+          <li>Elleboogartrose</li>
+          <li>Slijmbeursontsteking</li>
+          <li>Scheur van de bicepspees</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 4. DR. KATRIEN COOTJANS -->
+  <section class="slide" data-duur="9">
+    <div class="persoon">
+      <div class="beeld"><img class="foto" src="../assets/img/praktijk/consult-cootjans.webp" alt="Dr. Katrien Cootjans tijdens een consultatie"></div>
+      <div class="info">
+        <p class="bovenschrift">Handchirurgen</p>
+        <div class="naam-rij">
+          <div><h2>Dr. Katrien Cootjans</h2><p class="functie">Handchirurg</p></div>
+        </div>
+        <p class="tekst">Diagnose en behandeling van alle aandoeningen aan hand, pols en elleboog.</p>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 5. DR. NELE VERHOEVEN -->
+  <section class="slide" data-duur="9">
+    <div class="persoon omgekeerd">
+      <div class="beeld"><img class="foto" src="../assets/img/praktijk/consult-verhoeven.webp" alt="Dr. Nele Verhoeven tijdens een consultatie"></div>
+      <div class="info">
+        <p class="bovenschrift">Handchirurgen</p>
+        <div class="naam-rij">
+          <div><h2>Dr. Nele Verhoeven</h2><p class="functie">Handchirurg</p></div>
+        </div>
+        <p class="tekst">Samen met dr. Cootjans actief in Putte en in Sint-Augustinus te Wilrijk.</p>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 6. SVEN WARPY -->
+  <section class="slide" data-duur="9">
+    <div class="persoon">
+      <div class="beeld"><img class="foto" src="../assets/img/praktijk/verpleging-warpy.webp" alt="Sven Warpy verzorgt de hand van een patiënt"></div>
+      <div class="info">
+        <p class="bovenschrift">Kleine ingrepen in Putte</p>
+        <div class="naam-rij">
+          <div><h2>Sven Warpy</h2><p class="functie">Verpleger</p></div>
+        </div>
+        <p class="tekst">Kleine ingrepen gebeuren hier in Putte, onder lokale verdoving. Sven staat de handchirurgen bij en begeleidt u tijdens de ingreep.</p>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 7. DR. LUKAS VANBECELAERE -->
+  <section class="slide" data-duur="9">
+    <div class="persoon omgekeerd">
+      <div class="beeld"><img class="foto" src="../assets/img/team/lukas-vanbecelaere.webp" alt="Dr. Lukas Vanbecelaere" style="object-position: center 25%"></div>
+      <div class="info">
+        <p class="bovenschrift">Aanvullende specialisten</p>
+        <div><h2>Dr. Lukas Vanbecelaere</h2><p class="functie">Orthopedist</p></div>
+        <p class="tekst">Knie en voet: sport- en artrosegerelateerde problemen.</p>
+        <p><span class="chip">Consultatie op dinsdagvoormiddag</span></p>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 8. DR. BRAM DE WEL -->
+  <section class="slide" data-duur="9">
+    <div class="persoon">
+      <div class="beeld"><img class="foto" src="../assets/img/team/bram-de-wel.webp" alt="Dr. Bram De Wel" style="object-position: center 25%"></div>
+      <div class="info">
+        <p class="bovenschrift">Aanvullende specialisten</p>
+        <div><h2>Dr. Bram De Wel, PhD</h2><p class="functie">Neuromusculair neuroloog</p></div>
+        <p class="tekst">EMG-onderzoek en zenuw- en spieraandoeningen.</p>
+        <p><span class="chip">Nieuw vanaf 2027 · dinsdagnamiddag</span></p>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 9–12. HANDTHERAPEUTEN -->
+  <section class="slide" data-duur="9">
+    <div class="persoon omgekeerd">
+      <div class="beeld"><img class="foto" src="../assets/img/praktijk/handtherapie-kathleen-meeuws.webp" alt="Kathleen Meeuws behandelt de hand van een patiënt"></div>
+      <div class="info">
+        <p class="bovenschrift">Handtherapie</p>
+        <div class="naam-rij">
+          <div><h2>Kathleen Meeuws</h2><p class="functie">Handtherapeut</p></div>
+        </div>
+        <p class="tekst">Kinesist, gespecialiseerd in de revalidatie van hand en pols.</p>
+        <p class="partner"><img src="../assets/img/logo-medihand.png" alt="Medihand">In samenwerking met Medihand</p>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <section class="slide" data-duur="9">
+    <div class="persoon">
+      <div class="beeld"><img class="foto" src="../assets/img/praktijk/handtherapie-elien-keirse.webp" alt="Elien Keirse behandelt de hand van een patiënt"></div>
+      <div class="info">
+        <p class="bovenschrift">Handtherapie</p>
+        <div class="naam-rij">
+          <div><h2>Elien Keirse</h2><p class="functie">Handtherapeut</p></div>
+        </div>
+        <p class="tekst">Kinesist, gespecialiseerd in de revalidatie van hand en pols.</p>
+        <p class="partner"><img src="../assets/img/logo-medihand.png" alt="Medihand">In samenwerking met Medihand</p>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <section class="slide" data-duur="9">
+    <div class="persoon omgekeerd">
+      <div class="beeld"><img class="foto" src="../assets/img/praktijk/handtherapie-margot-verfaillie.webp" alt="Margot Verfaillie begeleidt een oefening"></div>
+      <div class="info">
+        <p class="bovenschrift">Handtherapie</p>
+        <div class="naam-rij">
+          <div><h2>Margot Verfaillie</h2><p class="functie">Handtherapeut</p></div>
+        </div>
+        <p class="tekst">Kinesist, gespecialiseerd in de revalidatie van hand en pols.</p>
+        <p class="partner"><img src="../assets/img/logo-medihand.png" alt="Medihand">In samenwerking met Medihand</p>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <section class="slide" data-duur="9">
+    <div class="persoon">
+      <div class="beeld"><img class="foto" src="../assets/img/praktijk/handtherapie-lauren-brammer.webp" alt="Lauren Brammer begeleidt een oefening"></div>
+      <div class="info">
+        <p class="bovenschrift">Handtherapie</p>
+        <div class="naam-rij">
+          <div><h2>Lauren Brammer</h2><p class="functie">Handtherapeut</p></div>
+        </div>
+        <p class="tekst">Kinesist, gespecialiseerd in de revalidatie van hand en pols.</p>
+        <p class="partner"><img src="../assets/img/logo-medihand.png" alt="Medihand">In samenwerking met Medihand</p>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 13. KAROLIEN VOETS -->
+  <section class="slide" data-duur="10">
+    <div class="persoon omgekeerd">
+      <div class="beeld"><img class="foto" src="../assets/img/praktijk/bandagist.webp" alt="Karolien Voets past een spalk op maat aan"></div>
+      <div class="info">
+        <p class="bovenschrift">Bandagist</p>
+        <div class="naam-rij">
+          <div><h2>Karolien Voets</h2><p class="functie">Bandagiste · Ortho Care</p></div>
+        </div>
+        <p class="tekst">Handspalken, braces, steunzolen en steunkousen op maat.</p>
+        <p class="partner"><img src="../assets/img/logo-orthocare.png" alt="Ortho Care">Ortho Care: 0472 07 56 39</p>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 14. TRAJECT -->
+  <section class="slide" data-duur="13">
+    <div class="inhoud">
+      <div>
+        <p class="bovenschrift">Zorg</p>
+        <h2>Van consultatie tot nabehandeling</h2>
+      </div>
+      <div class="stappen">
+        <div class="stap"><img class="foto" src="../assets/img/praktijk/consult-verhoeven.webp" alt="" style="object-position: center 35%"><div>
+          <p class="nr">STAP 1</p><h3>Consultatie</h3><p>Grondige analyse van uw klacht, met EMG-onderzoek wanneer nodig.</p></div></div>
+        <div class="stap"><img class="foto" src="../assets/img/operatie/operatie-110.webp" alt=""><div>
+          <p class="nr">STAP 2</p><h3>Ingreep</h3><p>Kleine ingrepen in Putte. Grotere ingrepen in Sint-Augustinus te Wilrijk.</p></div></div>
+        <div class="stap"><img class="foto" src="../assets/img/praktijk/handtherapie-margot-verfaillie.webp" alt="" style="object-position: center 55%"><div>
+          <p class="nr">STAP 3</p><h3>Nabehandeling</h3><p>Wondzorg, handtherapie en spalken op maat, dicht bij huis in Putte.</p></div></div>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 15. OPERATIEKAMER -->
+  <section class="slide" data-duur="10">
+    <div class="vol"><img class="foto" src="../assets/img/operatie/operatie-119.webp" alt="Het operatieteam aan het werk"></div>
+    <div class="over-foto">
+      <p class="bovenschrift">In de operatiekamer</p>
+      <h2>Grotere ingrepen in<br>Sint-Augustinus, Wilrijk.</h2>
+      <p class="tekst">Onder locoregionale verdoving, in het chirurgisch dagziekenhuis. U gaat dezelfde dag weer naar huis.</p>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 16. GOED OM TE WETEN -->
+  <section class="slide" data-duur="12">
+    <div class="inhoud">
+      <div>
+        <p class="bovenschrift">Praktisch</p>
+        <h2>Goed om te weten</h2>
+      </div>
+      <div class="weetjes">
+        <div class="weetje">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>
+          <h3>Betalen</h3>
+          <p>Met Bancontact, Payconiq of cash.</p>
+        </div>
+        <div class="weetje">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg>
+          <h3>Kunt u niet komen?</h3>
+          <p>Laat het ons zo snel mogelijk weten, dan kan iemand anders uw plaats innemen.</p>
+        </div>
+        <div class="weetje">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg>
+          <h3>Telefonisch</h3>
+          <p>Ma–vr van 9 tot 17 uur.<br>Niet op woensdagnamiddag.</p>
+        </div>
+      </div>
+    </div>
+    <div class="voet"><div class="woordmerk"><img src="../assets/img/logo-handen.png" alt=""><span>Handcentrum <span>PUTTE</span></span></div><p class="tel">Afspraak: 015 34 38 61</p></div>
+  </section>
+
+  <!-- 17. AFSPRAAK -->
+  <section class="slide" data-duur="14">
+    <div class="afspraak">
+      <div class="links">
+        <p class="bovenschrift">Afspraak maken</p>
+        <h2>Enkel op afspraak.</h2>
+        <p class="nummer">015 34 38 61</p>
+        <dl>
+          <dt>E-mail</dt><dd>info@handcentrumputte.be</dd>
+          <dt>Adres</dt><dd>Mechelbaan 511a, 2580 Putte</dd>
+          <dt>Bandagist</dt><dd>Ortho Care, 0472 07 56 39</dd>
+        </dl>
+      </div>
+      <div class="qr">
+        <img src="qr-afspraak.svg" alt="QR-code naar de online agenda">
+        <p>Of maak online een afspraak<small>Scan de code met uw gsm</small></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+<div id="bediening">← → bladeren · spatie pauze · <span id="teller"></span></div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const podium = document.getElementById('podium');
+  const params = new URLSearchParams(location.search);
+  const vast = params.get('slide');
+
+  function schaal() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    podium.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  addEventListener('resize', schaal); schaal();
+
+  let huidig = 0, timer = null, pauze = false;
+  function toon(i) {
+    huidig = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => s.classList.toggle('actief', n === huidig));
+    document.getElementById('teller').textContent = `${huidig + 1} / ${slides.length}`;
+    clearTimeout(timer);
+    if (vast === null && !pauze) timer = setTimeout(() => toon(huidig + 1), slides[huidig].dataset.duur * 1000);
+  }
+
+  if (vast !== null) {
+    document.body.classList.add('render');
+    toon(Number(vast) - 1);
+  } else {
+    toon(0);
+    addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') toon(huidig + 1);
+      if (e.key === 'ArrowLeft') toon(huidig - 1);
+      if (e.key === ' ') { pauze = !pauze; toon(huidig); }
+    });
+  }
+  // Voor het renderscript: aantal slides en duur per slide
+  window.presentatie = slides.map(s => Number(s.dataset.duur));
+</script>
+</body>
+</html>
