@@ -57,6 +57,9 @@
 
   <a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Naar de inhoud</a>
 
+  <!-- TIJDELIJKE MELDINGEN: gevuld uit data/meldingen.json -->
+  <div id="meldingen" role="region" aria-label="Meldingen" hidden class="bg-brand-700 text-white"></div>
+
   <!-- HEADER -->
   <header class="sticky top-0 z-40 border-b border-brand-100 bg-white/95 backdrop-blur">
     <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
@@ -132,6 +135,7 @@
               <div>
                 <h3 class="font-display text-2xl font-semibold">Dr. Katrien Cootjans</h3>
                 <p class="mt-1 font-medium text-brand-600">Handchirurg</p>
+                <a href="#aanwezigheden" class="mt-1 text-sm inline-block font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:text-brand-700">Bekijk de consultatiedagen</a>
               </div>
             </div>
           </article>
@@ -144,6 +148,7 @@
               <div>
                 <h3 class="font-display text-2xl font-semibold">Dr. Nele Verhoeven</h3>
                 <p class="mt-1 font-medium text-brand-600">Handchirurg</p>
+                <a href="#aanwezigheden" class="mt-1 text-sm inline-block font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:text-brand-700">Bekijk de consultatiedagen</a>
               </div>
             </div>
           </article>
@@ -175,7 +180,8 @@
             <div class="p-6">
               <h3 class="font-display text-2xl font-semibold">Dr. Lukas Vanbecelaere</h3>
               <p class="mt-1 font-medium text-brand-600">Orthopedist</p>
-              <p class="mt-3 text-ink/75">Knie en voet: sport- en artrosegerelateerde problemen. Consultatie op dinsdagvoormiddag.</p>
+              <p class="mt-3 text-ink/75">Knie en voet: sport- en artrosegerelateerde problemen.</p>
+              <a href="#aanwezigheden" class="mt-3 inline-block font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:text-brand-700">Bekijk de consultatiedagen</a>
             </div>
           </article>
           <article class="overflow-hidden rounded-3xl bg-sand sm:mt-16">
@@ -184,7 +190,8 @@
               <h3 class="font-display text-2xl font-semibold">Dr. Bram De Wel, PhD</h3>
               <p class="mt-1 font-medium text-brand-600">Neuromusculair neuroloog</p>
               <p class="mt-3 text-ink/75">Neuromusculair neuroloog verbonden aan ZAS Augustinus. Hij specialiseerde zich verder in EMG en zenuw- en spieraandoeningen in Calgary.</p>
-              <p class="mt-3 text-ink/75">U kunt bij hem terecht in het handcentrum in Putte op dinsdagnamiddag, vanaf 2027, voor eenvoudige en complexe EMG-onderzoeken van het hele lichaam.</p>
+              <p class="mt-3 text-ink/75">U kunt bij hem terecht in het handcentrum in Putte voor eenvoudige en complexe EMG-onderzoeken van het hele lichaam.</p>
+              <a href="#aanwezigheden" class="mt-3 inline-block font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:text-brand-700">Bekijk de consultatiedagen</a>
               <img src="assets/img/logo-neurologie-de-wel.webp" alt="Logo van Dr. Bram De Wel: neurologie, neuromusculaire aandoeningen, EMG" width="800" height="258" loading="lazy" class="mt-5 h-auto w-full max-w-48">
               <a href="https://www.neurologiedewel.be" class="mt-5 inline-block rounded-full bg-brand-600 px-5 py-2 font-medium text-white transition hover:bg-brand-700">Meer info</a>
             </div>
@@ -257,7 +264,7 @@
           <div>
             <h3 class="font-display text-xl font-semibold">In samenwerking met Medihand</h3>
             <p class="mt-1 text-ink/75">Diagnose, behandeling en nabehandeling gebeuren in overleg met Medihand.</p>
-            <a href="https://www.medihand.be/" class="mt-3 inline-block font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:text-brand-700">Meer info over Medihand</a>
+            <a data-medihand href="https://www.medihand.be/" class="mt-3 inline-block font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:text-brand-700">Meer info over Medihand</a>
           </div>
         </div>
       </div>
@@ -284,8 +291,8 @@
             <div>
               <h3 class="font-display text-xl font-semibold">Ortho Care</h3>
               <p class="mt-1 text-ink/75">Handspalken, steunzolen, braces en steunkousen.</p>
-              <p class="mt-3 text-ink/75">Telefoon <a href="tel:+32472075639" class="font-medium hover:underline">0472 07 56 39</a></p>
-              <a href="http://www.ortho-care.be" class="mt-3 inline-block font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:text-brand-700">Meer info op ortho-care.be</a>
+              <p class="mt-3 text-ink/75">Telefoon <a data-orthocare-tel href="tel:+32472075639" class="font-medium hover:underline"><span data-contact="orthocare_telefoon">0472 07 56 39</span></a></p>
+              <a data-orthocare href="https://www.ortho-care.be/" class="mt-3 inline-block font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:text-brand-700">Meer info over Ortho Care</a>
             </div>
           </div>
         </div>
@@ -350,6 +357,79 @@
       <p class="mt-3 text-sm text-ink/60">De film wordt pas van YouTube geladen als u op afspelen klikt.</p>
     </section>
 
+    <!-- AANWEZIGHEDEN: tabel wordt gevuld uit data/aanwezigheden.json; de rijen hier zijn de terugval -->
+    <section id="aanwezigheden" class="bg-sand pb-20 md:pb-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-500">Aanwezigheden</p>
+        <h2 class="mt-3 font-display text-3xl font-semibold md:text-4xl">Wie is er wanneer?</h2>
+        <p class="mt-4 max-w-2xl text-lg text-ink/75">De vaste consultatiedagen in Putte. U kunt enkel op afspraak terecht.</p>
+        <div class="mt-10 lg:overflow-hidden lg:rounded-3xl lg:border lg:border-brand-100 lg:bg-white">
+          <table role="table" aria-label="Aanwezigheden per zorgverlener" class="block w-full lg:table lg:table-fixed">
+            <thead role="rowgroup" class="hidden bg-brand-600 text-left text-sm text-white lg:table-header-group">
+              <tr role="row">
+                <th scope="col" role="columnheader" class="w-52 py-3 pl-6 pr-3 font-semibold">Zorgverlener</th>
+                <th scope="col" role="columnheader" class="px-2 py-3 font-semibold">Maandag</th>
+                <th scope="col" role="columnheader" class="px-2 py-3 font-semibold">Dinsdag</th>
+                <th scope="col" role="columnheader" class="px-2 py-3 font-semibold">Woensdag</th>
+                <th scope="col" role="columnheader" class="px-2 py-3 font-semibold">Donderdag</th>
+                <th scope="col" role="columnheader" class="px-2 py-3 font-semibold">Vrijdag</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup" id="aanwezig-rijen" class="grid gap-3 sm:grid-cols-2 lg:table-row-group">
+              <tr role="row" class="block rounded-2xl border border-brand-100 bg-white px-5 py-4 lg:table-row lg:rounded-none lg:border-0 lg:p-0">
+                <th scope="row" role="rowheader" class="block pb-1 text-left font-normal lg:table-cell lg:border-t lg:border-brand-100 lg:py-3 lg:pl-6 lg:pr-3"><span class="block font-display text-lg font-semibold leading-tight text-brand-900">Dr. Verhoeven</span><span class="block text-sm text-ink/60">Handchirurg</span></th>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Maandag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Voor- en namiddag</span></span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Woensdag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Voormiddag</span></span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+              </tr>
+              <tr role="row" class="block rounded-2xl border border-brand-100 bg-white px-5 py-4 lg:table-row lg:rounded-none lg:border-0 lg:p-0">
+                <th scope="row" role="rowheader" class="block pb-1 text-left font-normal lg:table-cell lg:border-t lg:border-brand-100 lg:py-3 lg:pl-6 lg:pr-3"><span class="block font-display text-lg font-semibold leading-tight text-brand-900">Dr. Cootjans</span><span class="block text-sm text-ink/60">Handchirurg</span></th>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Dinsdag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Namiddag en avond</span></span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Donderdag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Voor- en namiddag</span></span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+              </tr>
+              <tr role="row" class="block rounded-2xl border border-brand-100 bg-white px-5 py-4 lg:table-row lg:rounded-none lg:border-0 lg:p-0">
+                <th scope="row" role="rowheader" class="block pb-1 text-left font-normal lg:table-cell lg:border-t lg:border-brand-100 lg:py-3 lg:pl-6 lg:pr-3"><span class="block font-display text-lg font-semibold leading-tight text-brand-900">Dr. Vanbecelaere</span><span class="block text-sm text-ink/60">Orthopedist</span></th>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Dinsdag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Voormiddag</span></span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+              </tr>
+              <tr role="row" class="block rounded-2xl border border-brand-100 bg-white px-5 py-4 lg:table-row lg:rounded-none lg:border-0 lg:p-0">
+                <th scope="row" role="rowheader" class="block pb-1 text-left font-normal lg:table-cell lg:border-t lg:border-brand-100 lg:py-3 lg:pl-6 lg:pr-3"><span class="block font-display text-lg font-semibold leading-tight text-brand-900">Dr. De Wel</span><span class="block text-sm text-ink/60">Neuroloog</span></th>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Dinsdag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Namiddag</span><span class="block text-xs font-normal text-ink/60">vanaf 2027</span></span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+              </tr>
+              <tr role="row" class="block rounded-2xl border border-brand-100 bg-white px-5 py-4 lg:table-row lg:rounded-none lg:border-0 lg:p-0">
+                <th scope="row" role="rowheader" class="block pb-1 text-left font-normal lg:table-cell lg:border-t lg:border-brand-100 lg:py-3 lg:pl-6 lg:pr-3"><span class="block font-display text-lg font-semibold leading-tight text-brand-900">Handtherapie</span><span class="block text-sm text-ink/60">Kinesisten</span></th>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Maandag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Voor- en namiddag</span></span></td>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Dinsdag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Namiddag en avond</span></span></td>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Woensdag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Voormiddag</span></span></td>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Donderdag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Voor- en namiddag</span></span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+              </tr>
+              <tr role="row" class="block rounded-2xl border border-brand-100 bg-white px-5 py-4 lg:table-row lg:rounded-none lg:border-0 lg:p-0">
+                <th scope="row" role="rowheader" class="block pb-1 text-left font-normal lg:table-cell lg:border-t lg:border-brand-100 lg:py-3 lg:pl-6 lg:pr-3"><span class="block font-display text-lg font-semibold leading-tight text-brand-900">Bandagiste</span><span class="block text-sm text-ink/60">Ortho Care</span></th>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Maandag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Voor- en namiddag</span></span></td>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Dinsdag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Namiddag en avond</span></span></td>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Woensdag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Voor- en namiddag</span><span class="block text-xs font-normal text-ink/60">om de 2 weken</span></span></td>
+                <td role="cell" class="flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span class="text-ink/60 lg:hidden">Donderdag</span><span class="text-right font-medium tabular-nums lg:text-left"><span class="block">Voor- en namiddag</span></span></td>
+                <td role="cell" class="hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3"><span aria-hidden="true">–</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- AFSPRAAK + PRAKTISCH -->
     <section id="praktisch" class="bg-brand-900 py-20 text-white md:py-28">
       <div class="mx-auto grid max-w-6xl gap-14 px-5 md:grid-cols-2">
@@ -358,11 +438,11 @@
           <h2 class="mt-3 font-display text-3xl font-semibold leading-tight md:text-4xl">Enkel op afspraak.</h2>
           <p class="mt-5 text-lg text-brand-50/85">Bel ons voor een afspraak, of boek online bij een van de artsen via ZAS.</p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="tel:+3215343861" class="rounded-full bg-white px-7 py-3 font-semibold text-brand-700 transition hover:bg-brand-50">Bel 015 34 38 61</a>
-            <a href="https://mijn.gzazna.be/agenda/paginas/afspraakmaken.aspx" class="rounded-full border border-white/40 px-7 py-3 font-semibold transition hover:bg-white/10">Online via ZAS</a>
+            <a data-tel href="tel:+3215343861" class="rounded-full bg-white px-7 py-3 font-semibold text-brand-700 transition hover:bg-brand-50">Bel <span data-contact="telefoon">015 34 38 61</span></a>
+            <a data-afspraak href="https://mijn.gzazna.be/agenda/paginas/afspraakmaken.aspx" class="rounded-full border border-white/40 px-7 py-3 font-semibold transition hover:bg-white/10">Online via ZAS</a>
           </div>
           <dl class="mt-10 space-y-3 text-brand-50/90">
-            <!-- Uren komen uit data/uren.json; de tekst hier is de terugval als dat niet laadt -->
+            <!-- Uren en contactgegevens (data-dag, data-contact) komen uit data/*.json; de tekst hier is de terugval als dat niet laadt -->
             <div class="flex flex-col gap-1 lg:flex-row lg:gap-3"><dt class="w-40 shrink-0 font-semibold text-white">Telefonisch bereikbaar</dt>
               <dd>
                 <ul id="uren" class="space-y-1">
@@ -381,34 +461,87 @@
         <div class="rounded-3xl bg-white p-8 text-ink">
           <h3 class="font-display text-2xl font-semibold">Contact &amp; bereikbaarheid</h3>
           <address class="mt-5 space-y-4 not-italic">
-            <p><span class="block text-sm font-semibold text-brand-600">Adres</span>Mechelbaan 511a<br>2580 Putte</p>
-            <p><span class="block text-sm font-semibold text-brand-600">Telefoon</span><a href="tel:+3215343861" class="hover:underline">015 34 38 61</a></p>
-            <p><span class="block text-sm font-semibold text-brand-600">E-mail</span><a href="mailto:info@handcentrumputte.be" class="hover:underline">info@handcentrumputte.be</a></p>
+            <p><span class="block text-sm font-semibold text-brand-600">Adres</span><span data-contact="straat">Mechelbaan 511a</span><br><span data-contact="postcode">2580</span> <span data-contact="gemeente">Putte</span></p>
+            <p><span class="block text-sm font-semibold text-brand-600">Telefoon</span><a data-tel href="tel:+3215343861" class="hover:underline"><span data-contact="telefoon">015 34 38 61</span></a></p>
+            <p><span class="block text-sm font-semibold text-brand-600">E-mail</span><a data-mail href="mailto:info@handcentrumputte.be" class="hover:underline"><span data-contact="email">info@handcentrumputte.be</span></a></p>
             <p><span class="block text-sm font-semibold text-brand-600">Parking</span>Achteraan, bereikbaar via de Leuvensebaan. De ingang van de praktijk is vooraan, langs de Mechelbaan.</p>
-            <p><span class="block text-sm font-semibold text-brand-600">Ortho Care (bandagist)</span><a href="tel:+32472075639" class="hover:underline">0472 07 56 39</a></p>
+            <p><span class="block text-sm font-semibold text-brand-600">Ortho Care (bandagist)</span><a data-orthocare-tel href="tel:+32472075639" class="hover:underline"><span data-contact="orthocare_telefoon">0472 07 56 39</span></a></p>
           </address>
-          <a href="https://www.google.com/maps/search/?api=1&query=Mechelbaan+511a+2580+Putte" class="mt-6 inline-block rounded-full bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700">Route plannen</a>
+          <a data-route href="https://www.google.com/maps/search/?api=1&query=Mechelbaan+511a+2580+Putte" class="mt-6 inline-block rounded-full bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700">Route plannen</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="border-t border-brand-100 py-8 text-center text-sm text-ink/60">
-    © <span id="jaar">2026</span> Handcentrum PUTTE · Mechelbaan 511a, 2580 Putte
+    © <span id="jaar">2026</span> Handcentrum PUTTE · <span data-contact="straat">Mechelbaan 511a</span>, <span data-contact="postcode">2580</span> <span data-contact="gemeente">Putte</span>
     <p class="mt-2 text-xs text-ink/60">Website en fotografie door <a href="https://kaspervanlombeek.com" target="_blank" rel="noopener" class="underline decoration-ink/30 underline-offset-2 transition hover:text-brand-700 hover:decoration-brand-700">Kasper Van Lombeek</a></p>
   </footer>
   <script>
     document.getElementById('jaar').textContent = new Date().getFullYear();
     // Mobiel menu sluiten na het kiezen van een link
     document.querySelectorAll('header details a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
-    // Uren invullen uit data/uren.json (aanpasbaar door het team via Pages CMS)
-    fetch('data/uren.json', { cache: 'no-cache' })
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(uren => document.querySelectorAll('#uren [data-dag]').forEach(el => {
-        const tekst = uren[el.dataset.dag];
-        if (typeof tekst === 'string' && tekst.trim()) el.textContent = tekst;
-      }))
-      .catch(() => {}); // vaste tekst blijft staan
+    // Uren en contactgegevens invullen uit data/*.json (aanpasbaar door het team via Pages CMS).
+    // Laadt een bestand niet, dan blijft de vaste tekst staan.
+    const laad = (bestand, invullen) => fetch(bestand, { cache: 'no-cache' })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(invullen).catch(() => {});
+    const vulIn = (sleutel, gegevens) => document.querySelectorAll(`[data-${sleutel}]`).forEach(el => {
+      const tekst = gegevens[el.dataset[sleutel]];
+      if (typeof tekst === 'string' && tekst.trim()) el.textContent = tekst.trim();
+    });
+    const zetLink = (kiezer, url) => document.querySelectorAll(kiezer).forEach(a => a.href = url);
+    laad('data/uren.json', uren => vulIn('dag', uren));
+    // Klein hulpje: element met klassen en inhoud (altijd als tekst, nooit als HTML)
+    const maak = (tag, klassen, ...inhoud) => {
+      const el = document.createElement(tag);
+      el.className = klassen;
+      el.append(...inhoud);
+      return el;
+    };
+    // Meldingen tonen van en met de eerste tot en met de laatste dag
+    laad('data/meldingen.json', ({ meldingen }) => {
+      const vandaag = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Brussels' }); // jjjj-mm-dd
+      const actief = (meldingen || []).filter(m => m.tekst && (!m.van || m.van <= vandaag) && m.tot >= vandaag);
+      const balk = document.getElementById('meldingen');
+      balk.replaceChildren(...actief.map(m => maak('p', 'mx-auto max-w-6xl whitespace-pre-line px-5 py-3 text-center font-medium', m.tekst.trim())));
+      balk.hidden = !actief.length;
+    });
+    // Tabel met aanwezigheden: een rij per zorgverlener. Een komma start een nieuwe regel,
+    // tekst tussen haakjes komt er klein onder.
+    laad('data/aanwezigheden.json', ({ zorgverleners: team }) => {
+      if (!team || !team.length) return;
+      const cel = (tag, rol, klassen, ...inhoud) => {
+        const el = maak(tag, klassen, ...inhoud);
+        el.setAttribute('role', rol);
+        return el;
+      };
+      document.getElementById('aanwezig-rijen').replaceChildren(...team.map(z => {
+        const wie = cel('th', 'rowheader', 'block pb-1 text-left font-normal lg:table-cell lg:border-t lg:border-brand-100 lg:py-3 lg:pl-6 lg:pr-3', maak('span', 'block font-display text-lg font-semibold leading-tight text-brand-900', z.naam), maak('span', 'block text-sm text-ink/60', z.functie || ''));
+        wie.scope = 'row';
+        return cel('tr', 'row', 'block rounded-2xl border border-brand-100 bg-white px-5 py-4 lg:table-row lg:rounded-none lg:border-0 lg:p-0', wie, ...['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag'].map(dag => {
+          const tekst = (z[dag] || '').trim();
+          if (!tekst) {
+            const streep = maak('span', '', '–');
+            streep.setAttribute('aria-hidden', 'true');
+            return cel('td', 'cell', 'hidden text-sm text-ink/30 lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3', streep);
+          }
+          const [, uren, extra] = tekst.match(/^(.*?)\s*(?:\((.*)\))?$/s);
+          const blok = maak('span', 'text-right font-medium tabular-nums lg:text-left', ...uren.split(',').map(u => maak('span', 'block', u.trim())));
+          if (extra) blok.append(maak('span', 'block text-xs font-normal text-ink/60', extra));
+          return cel('td', 'cell', 'flex justify-between gap-4 py-1 text-sm lg:table-cell lg:border-t lg:border-brand-100 lg:px-2 lg:py-3', maak('span', 'text-ink/60 lg:hidden', dag[0].toUpperCase() + dag.slice(1)), blok);
+        }));
+      }));
+    });
+    laad('data/contact.json', c => {
+      vulIn('contact', c);
+      const tel = nummer => 'tel:' + nummer.replace(/\D/g, '').replace(/^0/, '+32');
+      if (c.telefoon) zetLink('[data-tel]', tel(c.telefoon));
+      if (c.orthocare_telefoon) zetLink('[data-orthocare-tel]', tel(c.orthocare_telefoon));
+      if (c.email) zetLink('[data-mail]', 'mailto:' + c.email.trim());
+      const web = { '[data-afspraak]': c.afspraaklink, '[data-medihand]': c.medihand_link, '[data-orthocare]': c.orthocare_link };
+      Object.entries(web).forEach(([kiezer, url]) => /^https:\/\//.test(url) && zetLink(kiezer, url));
+      if (c.straat && c.postcode && c.gemeente) zetLink('[data-route]', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${c.straat} ${c.postcode} ${c.gemeente}`));
+    });
     // Film pas van YouTube laden na een klik (privacy)
     const film = document.getElementById('film');
     film.addEventListener('click', e => {

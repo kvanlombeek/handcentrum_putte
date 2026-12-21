@@ -1,6 +1,37 @@
 # Invulscherm voor het team via https://app.pagescms.org
 # Enkel wat hier staat, is aanpasbaar in het formulier.
 content:
+  - name: meldingen
+    label: Tijdelijke meldingen
+    type: file
+    path: data/meldingen.json
+    operations: false
+    fields:
+      - name: meldingen
+        label: Meldingen
+        description: "Verschijnen bovenaan de website en verdwijnen vanzelf na de laatste dag."
+        type: object
+        list:
+          max: 3
+          collapsible:
+            summary: "{tekst}"
+        fields:
+          - name: tekst
+            label: Tekst
+            type: text
+            required: true
+            description: "Bijvoorbeeld: De praktijk is gesloten van 24 december tot en met 2 januari."
+            options:
+              maxlength: 200
+          - name: van
+            label: Tonen vanaf
+            type: date
+            required: true
+          - name: tot
+            label: Tonen tot en met
+            type: date
+            required: true
+
   - name: uren
     label: Uren
     type: file
@@ -38,3 +69,128 @@ content:
         required: true
         options:
           maxlength: 40
+
+  - name: contact
+    label: Contactgegevens
+    type: file
+    path: data/contact.json
+    operations: false
+    fields:
+      - name: telefoon
+        label: Telefoonnummer
+        type: string
+        required: true
+        description: "Belgisch nummer met spaties, bijvoorbeeld: 015 34 38 61"
+        pattern:
+          regex: "^0[0-9]( ?[0-9]){7,8}$"
+          message: "Gebruik enkel cijfers en spaties, beginnend met 0"
+      - name: afspraaklink
+        label: Link om online een afspraak te maken
+        type: string
+        required: true
+        description: "Volledig webadres van de online agenda van het ziekenhuis"
+        pattern:
+          regex: "^https://[^ ]+$"
+          message: "De link moet beginnen met https:// en mag geen spaties bevatten"
+      - name: straat
+        label: Straat en huisnummer
+        type: string
+        required: true
+        options:
+          maxlength: 60
+      - name: postcode
+        label: Postcode
+        type: string
+        required: true
+        pattern:
+          regex: "^[1-9][0-9]{3}$"
+          message: "Vier cijfers"
+      - name: gemeente
+        label: Gemeente
+        type: string
+        required: true
+        options:
+          maxlength: 40
+      - name: email
+        label: E-mailadres
+        type: string
+        required: true
+        pattern:
+          regex: "^[^ @]+@[^ @]+[.][^ @]+$"
+          message: "Vul een geldig e-mailadres in"
+      - name: medihand_link
+        label: Website Medihand
+        type: string
+        required: true
+        pattern:
+          regex: "^https://[^ ]+$"
+          message: "De link moet beginnen met https:// en mag geen spaties bevatten"
+      - name: orthocare_link
+        label: Website Ortho Care
+        type: string
+        required: true
+        pattern:
+          regex: "^https://[^ ]+$"
+          message: "De link moet beginnen met https:// en mag geen spaties bevatten"
+      - name: orthocare_telefoon
+        label: Telefoonnummer Ortho Care
+        type: string
+        required: true
+        pattern:
+          regex: "^0[0-9]( ?[0-9]){7,8}$"
+          message: "Gebruik enkel cijfers en spaties, beginnend met 0"
+
+  - name: aanwezigheden
+    label: Aanwezigheden
+    type: file
+    path: data/aanwezigheden.json
+    operations: false
+    fields:
+      - name: zorgverleners
+        label: Zorgverleners
+        description: "Elke zorgverlener is een rij in de tabel. Laat een dag leeg als er geen consultatie is."
+        type: object
+        list:
+          min: 1
+          max: 12
+          collapsible:
+            collapsed: true
+            summary: "{naam}"
+        fields:
+          - name: naam
+            label: Naam
+            type: string
+            required: true
+            options:
+              maxlength: 24
+          - name: functie
+            label: Functie
+            type: string
+            options:
+              maxlength: 24
+          - name: maandag
+            label: Maandag
+            type: string
+            description: "Bijvoorbeeld: Voormiddag, Voor- en namiddag of Namiddag en avond. Tekst tussen haakjes komt er klein onder: Namiddag (om de 2 weken). Uren mogen ook: 09:00 – 12:00"
+            options:
+              maxlength: 60
+          - name: dinsdag
+            label: Dinsdag
+            type: string
+            options:
+              maxlength: 60
+          - name: woensdag
+            label: Woensdag
+            type: string
+            options:
+              maxlength: 60
+          - name: donderdag
+            label: Donderdag
+            type: string
+            options:
+              maxlength: 60
+          - name: vrijdag
+            label: Vrijdag
+            type: string
+            options:
+              maxlength: 60

@@ -16,6 +16,8 @@ Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 258
 ## Structuur
 - `index.html` – alle content/secties (hero, visie, team, werkwijze, praktisch/contact)
 - `data/uren.json` – telefonische uren, door het team aanpasbaar via Pages CMS (`.pages.yml` bepaalt het formulier). Een script in `index.html` vult ze in; de uren in de HTML zijn enkel terugval. Het team commit rechtstreeks op `main`: altijd `git pull` vóór u begint.
+- `data/contact.json` – telefoonnummer, afspraaklink, adres, e-mail en gegevens van Medihand/Ortho Care, op dezelfde manier aanpasbaar. Wijzigen die, pas dan ook met de hand aan: metatags en JSON-LD in `index.html`, `wachtzaal/slides.html` en de QR-code.
+- `data/aanwezigheden.json` – tabel "Wie is er wanneer?" (consultatiedagen staan enkel daar, niet op de artsenkaarten). `data/meldingen.json` – tijdelijke meldingen bovenaan, met begin- en einddatum. Wijzigt de opmaak van de tabel, pas dan zowel de vaste rijen als het script in `index.html` aan.
 - `assets/img/team/` – portretten (WebP, 4:5), bestandsnaam = `voornaam-achternaam.webp`
 - `assets/img/operatie/` – foto's uit de operatiekamer
 - `assets/img/praktijk/` – foto's van consultatie, handtherapie en bandagist

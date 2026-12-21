@@ -1,0 +1,58 @@
+{
+  "zorgverleners": [
+    {
+      "naam": "Dr. Verhoeven",
+      "functie": "Handchirurg",
+      "maandag": "Voor- en namiddag",
+      "dinsdag": "",
+      "woensdag": "Voormiddag",
+      "donderdag": "",
+      "vrijdag": ""
+    },
+    {
+      "naam": "Dr. Cootjans",
+      "functie": "Handchirurg",
+      "maandag": "",
+      "dinsdag": "Namiddag en avond",
+      "woensdag": "",
+      "donderdag": "Voor- en namiddag",
+      "vrijdag": ""
+    },
+    {
+      "naam": "Dr. Vanbecelaere",
+      "functie": "Orthopedist",
+      "maandag": "",
+      "dinsdag": "Voormiddag",
+      "woensdag": "",
+      "donderdag": "",
+      "vrijdag": ""
+    },
+    {
+      "naam": "Dr. De Wel",
+      "functie": "Neuroloog",
+      "maandag": "",
+      "dinsdag": "Namiddag (vanaf 2027)",
+      "woensdag": "",
+      "donderdag": "",
+      "vrijdag": ""
+    },
+    {
+      "naam": "Handtherapie",
+      "functie": "Kinesisten",
+      "maandag": "Voor- en namiddag",
+      "dinsdag": "Namiddag en avond",
+      "woensdag": "Voormiddag",
+      "donderdag": "Voor- en namiddag",
+      "vrijdag": ""
+    },
+    {
+      "naam": "Bandagiste",
+      "functie": "Ortho Care",
+      "maandag": "Voor- en namiddag",
+      "dinsdag": "Namiddag en avond",
+      "woensdag": "Voor- en namiddag (om de 2 weken)",
+      "donderdag": "Voor- en namiddag",
+      "vrijdag": ""
+    }
+  ]
+}
