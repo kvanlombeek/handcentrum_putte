@@ -15,6 +15,7 @@ Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 258
 
 ## Structuur
 - `index.html` – alle content/secties (hero, visie, team, werkwijze, praktisch/contact)
+- `data/uren.json` – telefonische uren, door het team aanpasbaar via Pages CMS (`.pages.yml` bepaalt het formulier). Een script in `index.html` vult ze in; de uren in de HTML zijn enkel terugval. Het team commit rechtstreeks op `main`: altijd `git pull` vóór u begint.
 - `assets/img/team/` – portretten (WebP, 4:5), bestandsnaam = `voornaam-achternaam.webp`
 - `assets/img/operatie/` – foto's uit de operatiekamer
 - `assets/img/praktijk/` – foto's van consultatie, handtherapie en bandagist

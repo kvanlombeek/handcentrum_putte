@@ -362,7 +362,18 @@
             <a href="https://mijn.gzazna.be/agenda/paginas/afspraakmaken.aspx" class="rounded-full border border-white/40 px-7 py-3 font-semibold transition hover:bg-white/10">Online via ZAS</a>
           </div>
           <dl class="mt-10 space-y-3 text-brand-50/90">
-            <div class="flex gap-3"><dt class="w-40 shrink-0 font-semibold text-white">Telefonisch bereikbaar</dt><dd>Maandag tot vrijdag, 09:00 – 17:00. Woensdagnamiddag niet bereikbaar.</dd></div>
+            <!-- Uren komen uit data/uren.json; de tekst hier is de terugval als dat niet laadt -->
+            <div class="flex flex-col gap-1 lg:flex-row lg:gap-3"><dt class="w-40 shrink-0 font-semibold text-white">Telefonisch bereikbaar</dt>
+              <dd>
+                <ul id="uren" class="space-y-1">
+                  <li class="flex gap-3"><span class="w-24 shrink-0">Maandag</span><span data-dag="maandag">09:00 – 17:00</span></li>
+                  <li class="flex gap-3"><span class="w-24 shrink-0">Dinsdag</span><span data-dag="dinsdag">09:00 – 17:00</span></li>
+                  <li class="flex gap-3"><span class="w-24 shrink-0">Woensdag</span><span data-dag="woensdag">Enkel voormiddag, vanaf 09:00</span></li>
+                  <li class="flex gap-3"><span class="w-24 shrink-0">Donderdag</span><span data-dag="donderdag">09:00 – 17:00</span></li>
+                  <li class="flex gap-3"><span class="w-24 shrink-0">Vrijdag</span><span data-dag="vrijdag">09:00 – 17:00</span></li>
+                </ul>
+              </dd>
+            </div>
             <div class="flex gap-3"><dt class="w-40 shrink-0 font-semibold text-white">Betaling</dt><dd>Bancontact, Payconiq of cash</dd></div>
           </dl>
         </div>
@@ -390,6 +401,14 @@
     document.getElementById('jaar').textContent = new Date().getFullYear();
     // Mobiel menu sluiten na het kiezen van een link
     document.querySelectorAll('header details a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
+    // Uren invullen uit data/uren.json (aanpasbaar door het team via Pages CMS)
+    fetch('data/uren.json', { cache: 'no-cache' })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(uren => document.querySelectorAll('#uren [data-dag]').forEach(el => {
+        const tekst = uren[el.dataset.dag];
+        if (typeof tekst === 'string' && tekst.trim()) el.textContent = tekst;
+      }))
+      .catch(() => {}); // vaste tekst blijft staan
     // Film pas van YouTube laden na een klik (privacy)
     const film = document.getElementById('film');
     film.addEventListener('click', e => {

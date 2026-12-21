@@ -1,0 +1,40 @@
+# Invulscherm voor het team via https://app.pagescms.org
+# Enkel wat hier staat, is aanpasbaar in het formulier.
+content:
+  - name: uren
+    label: Uren
+    type: file
+    path: data/uren.json
+    operations: false
+    fields:
+      - name: maandag
+        label: Maandag
+        type: string
+        required: true
+        description: "Telefonische bereikbaarheid, bijvoorbeeld: 09:00 – 17:00 of Gesloten"
+        options:
+          maxlength: 40
+      - name: dinsdag
+        label: Dinsdag
+        type: string
+        required: true
+        options:
+          maxlength: 40
+      - name: woensdag
+        label: Woensdag
+        type: string
+        required: true
+        options:
+          maxlength: 40
+      - name: donderdag
+        label: Donderdag
+        type: string
+        required: true
+        options:
+          maxlength: 40
+      - name: vrijdag
+        label: Vrijdag
+        type: string
+        required: true
+        options:
+          maxlength: 40
