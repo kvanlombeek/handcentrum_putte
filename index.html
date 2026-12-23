@@ -52,6 +52,8 @@
     "paymentAccepted": "Bancontact, Payconiq, Cash"
   }
   </script>
+  <!-- Bezoekersstatistieken: GoatCounter (EU, zonder cookies, geen persoonsgegevens) -->
+  <script data-goatcounter="https://handcentrumputte.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -554,6 +556,18 @@
       f.className = 'absolute inset-0 h-full w-full';
       film.replaceWith(f);
       f.parentElement.classList.add('relative', 'aspect-video');
+    });
+  </script>
+  <script>
+    // Kliks op afspraak, telefoon en e-mail tellen als GoatCounter-event (geen persoonsgegevens)
+    document.addEventListener('click', e => {
+      const a = e.target.closest('[data-afspraak], [data-tel], [data-mail], [data-orthocare-tel]');
+      if (!a || !window.goatcounter || !window.goatcounter.count) return;
+      const naam = a.matches('[data-afspraak]') ? 'klik-afspraak-online'
+        : a.matches('[data-tel]') ? 'klik-bellen'
+        : a.matches('[data-mail]') ? 'klik-email'
+        : 'klik-bellen-orthocare';
+      window.goatcounter.count({ path: naam, title: naam, event: true });
     });
   </script>
 </body>
