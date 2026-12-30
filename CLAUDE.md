@@ -23,6 +23,7 @@ Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 258
 - `assets/img/praktijk/` – foto's van consultatie, handtherapie en bandagist
 - `assets/img/logo-handcentrum-putte.png` – logo (bron slechts 141x99px; vervangen door SVG/grotere versie zodra beschikbaar)
 - `images/` – **originelen**, gitignored (te zwaar). Omzetten met `scripts/optimize-images.sh`
+- Statistieken: GoatCounter, dashboard op https://handcentrumputte.goatcounter.com (zonder cookies, geen persoonsgegevens, telt niet op localhost). Het telscript staat in de `<head>` van `index.html`. Een klein script onderaan `index.html` telt kliks op links met `data-afspraak`, `data-tel`, `data-mail` en `data-orthocare-tel` als events (`klik-afspraak-online`, `klik-bellen`, `klik-email`, `klik-bellen-orthocare`): geef nieuwe afspraak-/bel-/maillinks hetzelfde data-attribuut. Nieuwe pagina's (behalve `wachtzaal/`) krijgen hetzelfde script in hun `<head>`.
 - Deploy: GitHub Pages "Deploy from a branch" (`main`, `/ (root)`). Er is geen CI: `assets/css/styles.css` wordt **lokaal gebouwd en gecommit**, dus altijd `npm run build` vóór `git push`. `.nojekyll` schakelt Jekyll uit.
 
 ## Conventies
@@ -37,7 +38,7 @@ Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 258
 - **Dr. Katrien Cootjans** en **Dr. Nele Verhoeven** – handchirurgen (hoofdrol op de site)
 - **Dr. Lukas Vanbecelaere** – orthopedist, knie en voet
 - **Dr. Bram De Wel, PhD** – neuromusculair neuroloog, EMG (dinsdagnamiddag, vanaf 2027)
-- **Kathleen Meeuws, Elien Keirse, Margot Verfaillie, Lauren Brammer** – handtherapeuten (kinesisten, pols- en handrevalidatie; "Handtherapeut" staat zo op hun naamplaatje)
+- **Kathleen Meeûs, Elien Keirse, Margot Verfaillie, Lauren Brammer** – handtherapeuten (kinesisten, pols- en handrevalidatie; "Handtherapeut" staat zo op hun naamplaatje)
 - **Karolien Voets** – bandagiste, Ortho Care
 - **Sven Warpy** – verpleger, kleine ingrepen
 
@@ -50,5 +51,5 @@ Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 258
 
 ## Open punten (TODO)
 - Exacte praktijkuren (staan op de oude site enkel als afbeelding)
-- Schrijfwijze "Meeuws"/"Meeûs" en "Kathleen"/"Katleen" bevestigen
-- Eigen domein (CNAME) en privacy/disclaimer-pagina indien gewenst
+- Schrijfwijze "Kathleen"/"Katleen" bevestigen
+- Privacy/disclaimer-pagina, met vermelding van GoatCounter (bezoekersstatistieken zonder cookies)
