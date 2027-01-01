@@ -38,18 +38,17 @@ Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 258
 - **Dr. Katrien Cootjans** en **Dr. Nele Verhoeven** – handchirurgen (hoofdrol op de site)
 - **Dr. Lukas Vanbecelaere** – orthopedist, knie en voet
 - **Dr. Bram De Wel, PhD** – neuromusculair neuroloog, EMG (dinsdagnamiddag, vanaf 2027)
-- **Kathleen Meeûs, Elien Keirse, Margot Verfaillie, Lauren Brammer** – handtherapeuten (kinesisten, pols- en handrevalidatie; "Handtherapeut" staat zo op hun naamplaatje)
+- **Katleen Meeûs, Elien Keirse, Margot Verfaillie, Lauren Brammer** – handtherapeuten (kinesisten, pols- en handrevalidatie; "Handtherapeut" staat zo op hun naamplaatje)
 - **Karolien Voets** – bandagiste, Ortho Care
 - **Sven Warpy** – verpleger, kleine ingrepen
 
 ## Praktische gegevens
 - Tel. 015 34 38 61 · info@handcentrumputte.be · Ortho Care 0472 07 56 39
-- Telefonisch bereikbaar ma–vr 09:00–17:00, niet op woensdagnamiddag; enkel op afspraak
+- Telefonisch bereikbaar ma–vr 09:00–17:00, niet op woensdagnamiddag; enkel na afspraak
 - Online afspraak: https://mijn.gzazna.be/agenda/paginas/afspraakmaken.aspx
 - Parking achteraan via de Leuvensebaan, ingang vooraan via de Mechelbaan
 - Betaling: Bancontact, Payconiq, cash
 
 ## Open punten (TODO)
 - Exacte praktijkuren (staan op de oude site enkel als afbeelding)
-- Schrijfwijze "Kathleen"/"Katleen" bevestigen
 - Privacy/disclaimer-pagina, met vermelding van GoatCounter (bezoekersstatistieken zonder cookies)
