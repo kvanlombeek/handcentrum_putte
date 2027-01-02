@@ -1,6 +1,6 @@
-# Handcentrum PUTTE – website
+# Handcentrum Putte – website
 
-Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 2580 Putte). Geen backend. Wordt gehost op GitHub Pages.
+Statische, Nederlandstalige website voor Handcentrum Putte (Mechelbaan 511a, 2580 Putte). Geen backend. Wordt gehost op GitHub Pages.
 
 ## Stack
 - Pure HTML (`index.html`, one-pager) + TailwindCSS v4 via de CLI (geen framework, geen JS-bundler).
@@ -27,11 +27,12 @@ Statische, Nederlandstalige website voor Handcentrum PUTTE (Mechelbaan 511a, 258
 - Deploy: GitHub Pages "Deploy from a branch" (`main`, `/ (root)`). Er is geen CI: `assets/css/styles.css` wordt **lokaal gebouwd en gecommit**, dus altijd `npm run build` vóór `git push`. `.nojekyll` schakelt Jekyll uit.
 
 ## Conventies
+- Schrijf altijd "Handcentrum Putte", niet in hoofdletters (enkel het logobeeld zelf staat in kapitalen).
 - Mobile-first, semantische HTML, `alt`-teksten in het Nederlands, `loading="lazy"` op alle afbeeldingen buiten de hero, `width`/`height` instellen tegen layout shift.
 - Merkkleur = teal uit het logo op de doktersjassen (`brand-*` in het thema). Achtergrond `sand`, tekst `ink`.
 - Geen externe fonts/trackers (privacy/GDPR, snelheid): systeemfonts. Enige uitzondering: GoatCounter (cookieless bezoekersstatistieken, script in `<head>` van `index.html`; kliks op afspraak/bellen/e-mail als events). Niet op `wachtzaal/`.
 - Foto's: max ~2000px lang, WebP kwaliteit ~82.
-- Metadata: alle foto's in `assets/img/{team,operatie,praktijk}` hebben via `exiftool` Creator/Copyright "Kasper Van Lombeek" (fotograaf), titel en beschrijving. Bij nieuwe foto's opnieuw invullen (ImageMagick wist metadata bij het omzetten). De logo's hebben Handcentrum PUTTE (eigen logo), Medihand, Ortho Care of Dr. Bram De Wel als rechthebbende.
+- Metadata: alle foto's in `assets/img/{team,operatie,praktijk}` hebben via `exiftool` Creator/Copyright "Kasper Van Lombeek" (fotograaf), titel en beschrijving. Bij nieuwe foto's opnieuw invullen (ImageMagick wist metadata bij het omzetten). De logo's hebben Handcentrum Putte (eigen logo), Medihand, Ortho Care of Dr. Bram De Wel als rechthebbende.
 - Geen patiëntgegevens of formulieren; afspraken lopen via de bestaande online agenda of telefoon.
 
 ## Team (juiste functies, bron: huidige site handcentrumputte.be)
